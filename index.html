@@ -5,120 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>c.lazy.works — 모바일 앱 스튜디오</title>
 <meta name="description" content="c.lazy.works 가 만든 안드로이드 앱 모음. 실생활을 편리하게 만드는 앱을 개발합니다.">
+<meta property="og:title" content="c.lazy.works">
+<meta property="og:description" content="실생활을 편리하게 만드는 모바일 앱을 만듭니다.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B0D14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
 <style>
+  :root{
+    --night:#0B0D14;      /* 바탕 — 밤 */
+    --raise:#12151F;      /* 한 겹 올라온 면 */
+    --hair:#1E2230;       /* 실선 */
+    --ink:#ECEEF4;        /* 글자 */
+    --muted:#8A91A6;      /* 보조 글자 */
+    --faint:#5B6274;      /* 더 옅은 글자 */
+    --dawn:#FE8913;       /* 새벽빛 — 아껴 쓴다 */
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    background:linear-gradient(135deg,#f5f7fa 0%,#e8ecf3 100%);
-    color:#1a1a1a;
+    background:var(--night);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.75;
     min-height:100vh;
-    line-height:1.6;
+    /* 위쪽에 아주 옅은 새벽빛 한 줄기. 그라데이션 히어로가 아니라 «해 뜨기 직전» 정도. */
+    background-image:radial-gradient(120% 60% at 50% -10%,rgba(254,137,19,.10) 0%,rgba(254,137,19,0) 60%);
+    background-repeat:no-repeat;
   }
-  .container{max-width:960px;margin:0 auto;padding:60px 24px}
-  header{text-align:center;margin-bottom:60px}
-  .logo{
-    display:inline-block;
-    font-size:32px;font-weight:800;letter-spacing:-1px;
-    background:linear-gradient(135deg,#4a6cf7 0%,#7c5cff 100%);
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    background-clip:text;
-    margin-bottom:12px;
+  .wrap{max-width:680px;margin:0 auto;padding:88px 28px 64px}
+
+  /* ── 머리 ─────────────────────────────────────────── */
+  .mark{
+    font-family:var(--mono);
+    font-size:15px;letter-spacing:.02em;
+    color:var(--ink);
   }
-  .tagline{color:#5a6478;font-size:16px}
-  h2{font-size:14px;font-weight:600;color:#8a93a6;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:24px;text-align:center}
-  .grid{
+  .mark b{font-weight:500;color:var(--dawn)}
+  .lede{
+    margin-top:44px;
+    font-size:clamp(26px,5.4vw,36px);
+    line-height:1.45;
+    font-weight:300;
+    letter-spacing:-.02em;
+    text-wrap:balance;
+  }
+  .lede em{font-style:normal;font-weight:500}
+  .sub{
+    margin-top:20px;
+    max-width:34em;
+    color:var(--muted);
+    font-size:15px;
+  }
+
+  /* ── 앱 목록 ───────────────────────────────────────── */
+  .label{
+    margin-top:76px;margin-bottom:6px;
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);
+  }
+  .apps{border-top:1px solid var(--hair)}
+  .app{
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-    gap:20px;
+    grid-template-columns:52px 1fr auto;
+    gap:18px;
+    align-items:center;
+    padding:26px 4px;
+    border-bottom:1px solid var(--hair);
+    text-decoration:none;color:inherit;
+    transition:background-color .18s ease,padding-left .18s ease;
   }
-  .card{
-    background:#fff;
-    border-radius:16px;
-    padding:24px;
-    box-shadow:0 2px 8px rgba(15,23,42,.04),0 1px 2px rgba(15,23,42,.06);
-    transition:transform .2s,box-shadow .2s;
-    text-decoration:none;
-    color:inherit;
-    display:flex;
-    flex-direction:column;
-    border:1px solid rgba(15,23,42,.04);
+  a.app:hover,a.app:focus-visible{
+    background-color:var(--raise);
+    padding-left:12px;
+    outline:none;
   }
-  .card:hover{
-    transform:translateY(-2px);
-    box-shadow:0 8px 24px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.06);
+  a.app:focus-visible{box-shadow:inset 2px 0 0 var(--dawn)}
+  .icon{
+    width:52px;height:52px;border-radius:13px;
+    object-fit:cover;background:var(--raise);
+    border:1px solid var(--hair);
   }
-  .card-header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .card-icon{
-    width:56px;height:56px;border-radius:14px;
-    object-fit:cover;flex-shrink:0;
-    background:#f0f2f7;
+  .icon.soon{
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:17px;color:var(--faint);
   }
-  .card-title{font-size:18px;font-weight:700;letter-spacing:-.3px}
-  .card-meta{font-size:12px;color:#8a93a6;margin-top:2px}
-  .card-desc{font-size:14px;color:#4a5266;flex-grow:1;margin-bottom:16px}
-  .card-cta{
-    display:inline-flex;align-items:center;gap:6px;
-    font-size:13px;font-weight:600;color:#4a6cf7;
+  .name{font-size:18px;font-weight:500;letter-spacing:-.01em}
+  .desc{margin-top:3px;font-size:14px;color:var(--muted);line-height:1.6}
+  .state{
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:.1em;
+    color:var(--faint);
+    white-space:nowrap;
   }
-  .card-cta::after{content:"→";transition:transform .2s}
-  .card:hover .card-cta::after{transform:translateX(3px)}
-  .coming-soon{opacity:.6;cursor:default}
-  .coming-soon:hover{transform:none;box-shadow:0 2px 8px rgba(15,23,42,.04),0 1px 2px rgba(15,23,42,.06)}
-  .coming-soon .card-cta{color:#8a93a6}
-  .coming-soon .card-cta::after{content:""}
+  a.app .state{color:var(--dawn)}
+  .app.soon{opacity:.62}
+
+  /* ── 꼬리 ─────────────────────────────────────────── */
   footer{
-    text-align:center;margin-top:60px;padding-top:32px;
-    border-top:1px solid rgba(15,23,42,.06);
-    color:#8a93a6;font-size:13px;
+    margin-top:72px;padding-top:26px;
+    border-top:1px solid var(--hair);
+    display:flex;flex-wrap:wrap;gap:10px 20px;
+    align-items:baseline;justify-content:space-between;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+    color:var(--faint);
   }
-  footer a{color:#5a6478;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-  footer a:hover{border-bottom-color:#5a6478}
-  @media (max-width:480px){
-    .container{padding:40px 16px}
-    .logo{font-size:28px}
+  footer a{
+    color:var(--muted);text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color .18s ease,color .18s ease;
+  }
+  footer a:hover,footer a:focus-visible{color:var(--ink);border-bottom-color:var(--dawn);outline:none}
+
+  @media (max-width:520px){
+    .wrap{padding:64px 20px 48px}
+    .app{grid-template-columns:44px 1fr;row-gap:10px;padding:22px 2px}
+    .icon{width:44px;height:44px;border-radius:11px}
+    .state{grid-column:2;justify-self:start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="logo">c.lazy.works</div>
-    <div class="tagline">실생활을 편리하게 만드는 모바일 앱을 만듭니다</div>
-  </header>
+<div class="wrap">
 
-  <h2>출시된 앱</h2>
-  <div class="grid">
-    <a class="card" href="https://play.google.com/store/apps/details?id=c.lazyworks.parking" target="_blank" rel="noopener">
-      <div class="card-header">
-        <img class="card-icon" src="parking-icon.png" alt="내차찾기 아이콘">
-        <div>
-          <div class="card-title">내차찾기</div>
-          <div class="card-meta">주차 위치 자동 저장</div>
-        </div>
+  <div class="mark">c.lazy<b>.</b>works</div>
+
+  <h1 class="lede">손이 가지 않는 자리에서<br><em>대신 일하는 앱</em>을 만듭니다.</h1>
+  <p class="sub">실생활을 편리하게 만드는 안드로이드 앱을 개발합니다. 켜 두면 알아서 되고, 필요할 때만 말을 겁니다.</p>
+
+  <div class="label">Apps</div>
+  <div class="apps">
+
+    <a class="app" href="https://play.google.com/store/apps/details?id=c.lazyworks.parking" target="_blank" rel="noopener">
+      <img class="icon" src="parking-icon.png" alt="">
+      <div>
+        <div class="name">내차찾기</div>
+        <div class="desc">블루투스가 끊기는 순간 차 세운 자리를 스스로 기록합니다. 층수·사진·홈 위젯까지.</div>
       </div>
-      <div class="card-desc">블루투스 연결이 끊기는 순간 차의 위치를 자동으로 기록합니다. 층수 기록, 사진 첨부, 홈 위젯까지.</div>
-      <div class="card-cta">Google Play 에서 보기</div>
+      <div class="state">GOOGLE PLAY →</div>
     </a>
 
-    <div class="card coming-soon">
-      <div class="card-header">
-        <div class="card-icon" style="display:flex;align-items:center;justify-content:center;font-size:24px">✨</div>
-        <div>
-          <div class="card-title">다음 앱 준비 중</div>
-          <div class="card-meta">Coming soon</div>
-        </div>
+    <div class="app soon">
+      <div class="icon soon">·</div>
+      <div>
+        <div class="name">다음 앱</div>
+        <div class="desc">준비 중입니다.</div>
       </div>
-      <div class="card-desc">새로운 앱을 개발 중입니다. 곧 만나보세요.</div>
-      <div class="card-cta">&nbsp;</div>
+      <div class="state">SOON</div>
     </div>
+
   </div>
 
   <footer>
-    <p>© 2026 c.lazy.works. All rights reserved.</p>
-    <p style="margin-top:8px">
-      <a href="https://play.google.com/store/apps/developer?id=c.lazy.works" target="_blank" rel="noopener">Google Play 개발자 페이지</a>
-    </p>
+    <span>© 2026 c.lazy.works</span>
+    <a href="https://play.google.com/store/apps/developer?id=c.lazy.works" target="_blank" rel="noopener">Google Play 개발자 페이지</a>
   </footer>
+
 </div>
 </body>
 </html>
