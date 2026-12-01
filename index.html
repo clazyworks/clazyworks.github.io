@@ -1,167 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>c.lazyworks — 모바일 앱 스튜디오</title>
-<meta name="description" content="c.lazyworks 가 만든 안드로이드 앱 모음. 실생활을 편리하게 만드는 앱을 개발합니다.">
-<meta property="og:title" content="c.lazyworks">
-<meta property="og:description" content="실생활을 편리하게 만드는 모바일 앱을 만듭니다.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0B0D14">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap">
-<style>
-  :root{
-    --night:#0B0D14;      /* 바탕 — 밤 */
-    --raise:#12151F;      /* 한 겹 올라온 면 */
-    --hair:#1E2230;       /* 실선 */
-    --ink:#ECEEF4;        /* 글자 */
-    --muted:#8A91A6;      /* 보조 글자 */
-    --faint:#5B6274;      /* 더 옅은 글자 */
-    --dawn:#FE8913;       /* 새벽빛 — 아껴 쓴다 */
-    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-    --sans:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--night);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-weight:300;
-    line-height:1.75;
-    min-height:100vh;
-    /* 위쪽에 아주 옅은 새벽빛 한 줄기. 그라데이션 히어로가 아니라 «해 뜨기 직전» 정도. */
-    background-image:radial-gradient(120% 60% at 50% -10%,rgba(254,137,19,.10) 0%,rgba(254,137,19,0) 60%);
-    background-repeat:no-repeat;
-  }
-  .wrap{max-width:680px;margin:0 auto;padding:88px 28px 64px}
-
-  /* ── 머리 ─────────────────────────────────────────── */
-  .mark{
-    font-family:var(--mono);
-    font-size:15px;letter-spacing:.02em;
-    color:var(--ink);
-  }
-  .mark b{font-weight:500;color:var(--dawn)}
-  .lede{
-    margin-top:44px;
-    font-size:clamp(26px,5.4vw,36px);
-    line-height:1.45;
-    font-weight:300;
-    letter-spacing:-.02em;
-    text-wrap:balance;
-  }
-  .lede em{font-style:normal;font-weight:500}
-
-  /* ── 앱 목록 ───────────────────────────────────────── */
-  .label{
-    margin-top:76px;margin-bottom:6px;
-    font-family:var(--mono);
-    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--faint);
-  }
-  .apps{border-top:1px solid var(--hair)}
-  .app{
-    display:grid;
-    grid-template-columns:52px 1fr auto;
-    gap:18px;
-    align-items:center;
-    padding:26px 4px;
-    border-bottom:1px solid var(--hair);
-    text-decoration:none;color:inherit;
-    transition:background-color .18s ease,padding-left .18s ease;
-  }
-  a.app:hover,a.app:focus-visible{
-    background-color:var(--raise);
-    padding-left:12px;
-    outline:none;
-  }
-  a.app:focus-visible{box-shadow:inset 2px 0 0 var(--dawn)}
-  .icon{
-    width:52px;height:52px;border-radius:13px;
-    object-fit:cover;background:var(--raise);
-    border:1px solid var(--hair);
-  }
-  .icon.soon{
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--mono);font-size:17px;color:var(--faint);
-  }
-  .name{font-size:18px;font-weight:500;letter-spacing:-.01em}
-  .desc{margin-top:3px;font-size:14px;color:var(--muted);line-height:1.6}
-  .state{
-    font-family:var(--mono);
-    font-size:11px;letter-spacing:.1em;
-    color:var(--faint);
-    white-space:nowrap;
-  }
-  a.app .state{color:var(--dawn)}
-  .app.soon{opacity:.62}
-
-  /* ── 꼬리 ─────────────────────────────────────────── */
-  footer{
-    margin-top:72px;padding-top:26px;
-    border-top:1px solid var(--hair);
-    display:flex;flex-wrap:wrap;gap:10px 20px;
-    align-items:baseline;justify-content:space-between;
-    font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
-    color:var(--faint);
-  }
-  footer a{
-    color:var(--muted);text-decoration:none;
-    border-bottom:1px solid transparent;
-    transition:border-color .18s ease,color .18s ease;
-  }
-  footer a:hover,footer a:focus-visible{color:var(--ink);border-bottom-color:var(--dawn);outline:none}
-
-  @media (max-width:520px){
-    .wrap{padding:64px 20px 48px}
-    .app{grid-template-columns:44px 1fr;row-gap:10px;padding:22px 2px}
-    .icon{width:44px;height:44px;border-radius:11px}
-    .state{grid-column:2;justify-self:start}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none!important}
-  }
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>c.lazyworks — 일상을 조금 더 가볍게</title>
+<meta name="description" content="주차 위치를 기억하는 내차찾기부터 하루를 준비하는 브리핑알람까지. c.lazyworks가 만드는 작고 유용한 앱을 만나보세요.">
+<meta property="og:title" content="c.lazyworks — 일상을 조금 더 가볍게"><meta property="og:description" content="내차찾기와 브리핑알람, 일상을 조금 더 편하게 만드는 앱."><meta property="og:type" content="website"><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-
-  <div class="mark">c<b>.</b>lazyworks</div>
-
-  <h1 class="lede">손이 가지 않는 자리에서<br><em>대신 일하는 앱</em>을 만듭니다.</h1>
-
-  <div class="label">Apps</div>
-  <div class="apps">
-
-    <a class="app" href="https://play.google.com/store/apps/details?id=c.lazyworks.parking" target="_blank" rel="noopener">
-      <img class="icon" src="parking-icon.png" alt="">
-      <div>
-        <div class="name">내차찾기</div>
-        <div class="desc">블루투스가 끊기는 순간 차 세운 자리를 스스로 기록합니다. 층수·사진·홈 위젯까지.</div>
-      </div>
-      <div class="state">GOOGLE PLAY ›</div>
-    </a>
-
-    <div class="app soon">
-      <img class="icon" src="briefing-icon.png" alt="">
-      <div>
-        <div class="name">브리핑알람</div>
-        <div class="desc">알람이 울리면 오늘의 뉴스·날씨·일정을 소리로 읽어 줍니다. 눈을 뜨기 전에 하루가 먼저 시작됩니다.</div>
-      </div>
-      <div class="state">SOON</div>
-    </div>
-
-  </div>
-
-  <footer>
-    <span>© 2026 c.lazyworks</span>
-    <a href="https://play.google.com/store/apps/developer?id=c.lazy.works" target="_blank" rel="noopener">Google Play 개발자 페이지</a>
-  </footer>
-
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="header wrap"><a class="wordmark" href="#" aria-label="c.lazyworks 홈">c<span>.</span>lazyworks</a><nav aria-label="주 메뉴"><a href="#apps">앱</a><a href="#about">소개</a><a href="#contact">문의</a></nav></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="hero-title">
+<div class="hero-copy"><p class="eyebrow">SMALL APPS. EVERYDAY HELP.</p><h1 id="hero-title">일상의 작은 불편을,<br>가볍게 해결합니다<span>.</span></h1><p class="intro">어디에 주차했는지, 오늘 무엇을 해야 하는지.<br class="desktop-break"> 기억하고 챙기는 일을 조금 덜어 주는 앱을 만듭니다.</p><a class="button primary" href="#apps">만든 앱 둘러보기</a></div>
+<div class="app-shelf" aria-label="c.lazyworks 앱 모음">
+<a class="shelf-app" href="#parking"><img src="assets/parking.png" width="96" height="96" alt=""><span>내차찾기</span></a>
+<a class="shelf-app" href="#briefing"><img src="assets/briefing.png" width="96" height="96" alt=""><span>브리핑알람</span></a>
+<p class="shelf-caption">작지만, 자주 쓰게 되는 도구들.</p>
 </div>
-</body>
-</html>
+</section>
+<section id="apps" class="apps wrap" aria-labelledby="apps-title"><div class="section-heading"><div><p class="eyebrow">OUR APPS</p><h2 id="apps-title">필요한 순간에, 딱 필요한 만큼.</h2></div><p>복잡한 일상에 단순한 도구를 더합니다.</p></div>
+<div class="app-grid">
+<article class="app-card featured" id="parking"><div class="card-top"><img class="app-icon" src="assets/parking.png" width="64" height="64" alt="내차찾기 앱 아이콘"><span class="badge available">Google Play</span></div><div class="app-title"><h3>내차찾기</h3><span>Parking Notes</span></div><p class="card-description">주차한 자리, 이제 앱이 기억해요.</p><p class="card-detail">차량 블루투스 연결이 끊기면 주차 위치를 기록해요. 자동으로 뜨는 팝업에서 층수를 한 번에 선택하고, 사진으로도 남길 수 있어요.</p><ul class="tags" aria-label="주요 기능"><li>자동 주차 기록</li><li>층수·사진</li><li>홈 위젯</li></ul><div class="card-footer"><a class="button primary" href="https://play.google.com/store/apps/details?id=c.lazyworks.parking" target="_blank" rel="noopener noreferrer">Google Play에서 보기<span class="sr-only"> (새 창)</span></a><a class="privacy" href="https://adin365.github.io/app-config/parking-app/privacy-policy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침<span class="sr-only"> (새 창)</span></a></div></article>
+<article class="app-card" id="briefing"><div class="card-top"><img class="app-icon" src="assets/briefing.png" width="64" height="64" alt="브리핑알람 앱 아이콘"><span class="badge">준비 중</span></div><div class="app-title"><h3>브리핑알람</h3></div><p class="card-description">눈을 뜨면, 오늘의 소식이 들려요.</p><p class="card-detail">알람과 함께 날씨, 뉴스, 일정을 음성으로 들어 보세요. 화면을 들여다보지 않아도 하루를 준비할 수 있도록 만들고 있어요.</p><ul class="tags" aria-label="주요 기능"><li>음성 브리핑</li><li>날씨·뉴스</li><li>일정</li></ul><div class="card-footer"><span class="coming">출시를 준비하고 있어요.</span></div></article>
+</div></section>
+<section class="about wrap" id="about" aria-labelledby="about-title"><div><p class="eyebrow">ABOUT C.LAZYWORKS</p><h2 id="about-title">앱을 쓰는 일이<br>또 하나의 일이 되지 않도록.</h2></div><div class="about-copy"><p>사소하지만 자주 겪는 불편에서 시작합니다.<br>주차한 곳을 찾고, 하루를 준비하고, 작은 선택을 하는 순간들. 일상에 자연스럽게 스며드는 앱을 만들고 싶습니다.</p><p>많은 기능보다 분명한 쓰임새를,<br>긴 설명보다 쉽게 이해되는 화면을 생각합니다.</p></div></section>
+<section class="contact wrap" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">GET IN TOUCH</p><h2 id="contact-title">쓰면서 떠오른 이야기,<br>들려주세요.</h2><p>불편했던 점도, 있으면 좋을 기능도 반갑습니다.</p></div><a class="contact-link" href="mailto:c.lazyworks@gmail.com">c.lazyworks@gmail.com</a></section>
+</main><footer class="wrap footer"><a class="wordmark" href="#">c<span>.</span>lazyworks</a><p>작은 앱으로, 조금 더 편한 일상.</p><span>© 2026 c.lazyworks</span></footer>
+</body></html>
